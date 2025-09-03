@@ -7,18 +7,14 @@ import {
 } from "@rainbow-me/rainbowkit";
 import { WagmiProvider } from "wagmi";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { http } from "wagmi";
-import { mainnet, sepolia } from "wagmi/chains";
+import { mainnet, sepolia, polygon, optimism, arbitrum, base, } from "wagmi/chains";
 import "@rainbow-me/rainbowkit/styles.css";
 
 const config = getDefaultConfig({
   appName: "Mi App RainbowKit",
   projectId: "4764cb0b8852760547f5a36b9d826354", // te explico abajo
-  chains: [mainnet, sepolia],
-  transports: {
-    [mainnet.id]: http(),
-    [sepolia.id]: http(),
-  },
+  chains: [mainnet, sepolia, polygon, optimism, arbitrum, base],
+  ssr: true,
 });
 
 const queryClient = new QueryClient();
@@ -29,7 +25,7 @@ if (rootElement) {
     <React.StrictMode>
       <WagmiProvider config={config}>
         <QueryClientProvider client={queryClient}>
-          <RainbowKitProvider>
+          <RainbowKitProvider >
             <App />
           </RainbowKitProvider>
         </QueryClientProvider>
